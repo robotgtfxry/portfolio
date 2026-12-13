@@ -1,8 +1,7 @@
 "use client";
 
 import { use } from "react";
-import { notFound } from "next/navigation";
-import Link from "next/link";
+import { notFound, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { allProjects, categoryColors } from "@/data/projects";
 
@@ -13,6 +12,17 @@ export default function ProjectPage({
 }) {
   const { id } = use(params);
   const project = allProjects.find((p) => p.id === id);
+  const router = useRouter();
+
+  // Wejście ze strony głównej: wracamy tam, gdzie był gość (sekcja Projekty
+  // albo Robotyka). Wejście z zewnątrz: do sekcji Projekty.
+  const goBack = () => {
+    const fromSite =
+      typeof document !== "undefined" &&
+      document.referrer.startsWith(window.location.origin);
+    if (fromSite && window.history.length > 1) router.back();
+    else router.push("/#projects");
+  };
 
   if (!project) return notFound();
 
@@ -20,12 +30,13 @@ export default function ProjectPage({
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Back button */}
-      <Link
-        href="/projekty"
-        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111]/80 backdrop-blur-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 transition-all duration-200 text-sm font-mono"
+      <button
+        type="button"
+        onClick={goBack}
+        className="fixed cursor-pointer top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111]/80 backdrop-blur-xl border border-white/10 text-white/60 hover:text-white hover:border-white/20 transition-all duration-200 text-sm font-mono"
       >
-        <span>←</span> Projekty
-      </Link>
+        <span>←</span> Powrót
+      </button>
 
       {/* Hero image */}
       <div
@@ -43,6 +54,7 @@ export default function ProjectPage({
               ? "w-full h-full object-contain p-10 pb-32"
               : "w-full h-full object-cover"
           }
+          style={{ objectPosition: project.imagePosition }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/30 to-transparent" />
@@ -92,6 +104,38 @@ export default function ProjectPage({
           <p className="text-white/40 leading-relaxed mb-8 whitespace-pre-line">
             {project.details}
           </p>
+
+          {/* Gallery */}
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="mb-10">
+              <h3 className="text-xs font-mono text-white/30 uppercase tracking-widest mb-3">
+                Galeria
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {project.gallery.map((g) => (
+                  <a
+                    key={g.src}
+                    href={g.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-xl overflow-hidden border border-white/10 bg-white/5 hover:border-white/25 transition-colors duration-200"
+                  >
+                    <img
+                      src={g.src}
+                      alt={g.caption ?? project.title}
+                      loading="lazy"
+                      className="w-full aspect-[3/4] object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                    {g.caption && (
+                      <p className="px-3 py-2 text-xs text-white/40 leading-snug">
+                        {g.caption}
+                      </p>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Tech stack */}
           <div className="mb-8">

@@ -16,6 +16,10 @@ export type Project = {
   imageFit?: "cover" | "contain";
   /** Tło pod obrazem — używane razem z imageFit: "contain". */
   imageBg?: string;
+  /** CSS object-position dla zdjęć pionowych kadrowanych do paska (np. "center 65%"). */
+  imagePosition?: string;
+  /** Dodatkowe zdjęcia pokazywane w galerii na stronie projektu. */
+  gallery?: { src: string; caption?: string }[];
   featured?: boolean;
 };
 
@@ -91,7 +95,7 @@ export const allProjects: Project[] = [
     description:
       "Ta strona — portfolio zbudowane w Next.js z animacjami i interaktywną galerią 3D.",
     details:
-      "Strona portfolio z efektami wizualnymi, animacjami Framer Motion, interaktywną galerią DomeGallery i ciemnym motywem neonowym. Responsywna, szybka, zoptymalizowana.",
+      "Strona portfolio z efektami wizualnymi, animacjami Framer Motion, interaktywną sceną 3D i ciemnym motywem neonowym. Responsywna, szybka, zoptymalizowana.",
     tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
     status: "W trakcie",
     image:
@@ -326,15 +330,22 @@ export const allProjects: Project[] = [
     emoji: "🎈",
     category: "Kosmonautyka",
     description:
-      "Program edukacyjny PCINN + Boeing — budowa balonów stratosferycznych, eksperymenty naukowe.",
+      "Balon stratosferyczny z sondą do pomiaru parametrów atmosfery — projekt Podkarpackiego Centrum Innowacji pod patronatem Boeinga, zakończony misją balonową w grudniu 2026.",
     details:
-      "Program Podkarpackiego Centrum Innowacji we współpracy z Boeing. Warsztaty dla uczniów szkół średnich — projektowanie balonów stratosferycznych i przygotowanie ładunków naukowych.",
-    tech: ["Balony stratosferyczne", "Boeing", "PCINN", "STEM"],
-    status: "W trakcie",
+      "StratoSTEM to projekt Podkarpackiego Centrum Innowacji w Rzeszowie, którego patronem jest Boeing. Celem było zaprojektowanie i zbudowanie balonu stratosferycznego z sondą mierzącą parametry atmosfery. Brałem w nim udział jako uczeń Zespołu Szkół Elektronicznych w Rzeszowie.\n\nPrzebieg projektu:\n• Początek 2026 — test kwalifikacyjny z lotnictwa i fizyki atmosfery\n• Maj 2026 — BootCamp w Bezmiechowej Górnej i start prototypowego balonu solarnego. Wylądował niemal pod Wilnem na Litwie, co było najdłuższym lotem spośród wszystkich drużyn w projekcie\n• Kolejne tygodnie w PCI — budowa kapsuły oraz systemów pomiarowych, rejestrujących i łączności\n• 3 grudnia 2026 — konsultacje techniczne i prezentacja systemów pomiarowych\n• 6 grudnia 2026 — misja balonowa: napełnianie balonu, start i odbiór danych z sondy w locie\n• 10 grudnia 2026 — podsumowanie projektu przed organizatorami, zarządem PCI i przedstawicielem Boeinga: prezentacja budowy, misji i wniosków, wręczenie dyplomów\n\nNa pokładzie sondy pracowały Raspberry Pi i kamera ESP32-CAM, a zdjęcia z lotu trafiały do aplikacji StratoSTEAM na stacji naziemnej.",
+    summary:
+      "Balon stratosferyczny z sondą pomiarową, zbudowany w projekcie PCI pod patronatem Boeinga. Prototypowy balon solarny z BootCampu doleciał niemal pod Wilno — najdłuższy lot spośród wszystkich drużyn.\n\nProjekt zakończył się misją balonową i podsumowaniem 10 grudnia 2026.",
+    tech: ["Balony stratosferyczne", "ESP32-CAM", "Raspberry Pi", "Telemetria", "Boeing", "PCI"],
+    status: "Ukończony",
     live: "https://event.pcinn.org/stratostem",
     featured: true,
-    image:
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&h=400&fit=crop",
+    image: "/projects/stratostem-start.jpg",
+    imagePosition: "center 62%",
+    gallery: [
+      { src: "/projects/stratostem-start.jpg", caption: "Start balonu z sondą" },
+      { src: "/projects/stratostem-napelnianie.jpg", caption: "Napełnianie balonu przed startem" },
+      { src: "/projects/stratostem-stacja.jpg", caption: "Stacja naziemna — zdjęcie z kamery ESP32-CAM na pokładzie sondy" },
+    ],
   },
   {
     id: "raketon",

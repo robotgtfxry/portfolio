@@ -50,7 +50,10 @@ function ProjectImage({ project }: { project: PortfolioProject }) {
         className={`absolute inset-0 w-full h-full ${
           contain ? "object-contain p-8" : "object-cover"
         }`}
-        style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+        style={{
+          backgroundColor: project.imageBg,
+          objectPosition: project.imagePosition,
+        }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
     </>

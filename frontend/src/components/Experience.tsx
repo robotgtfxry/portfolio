@@ -72,10 +72,10 @@ const timeline: TimelineItem[] = [
     title: "Uczestnik programu",
     org: "StratoSTEM",
     url: "https://event.pcinn.org/stratostem",
-    period: "marzec – wrzesień 2026",
+    period: "styczeń – grudzień 2026",
     description:
-      "Program edukacyjny Podkarpackiego Centrum Innowacji we współpracy z Boeing — budowa balonów stratosferycznych. Warsztaty dla uczniów szkół średnich z Podkarpacia: przygotowanie projektów i eksperymenty naukowe związane z przestrzenią kosmiczną.",
-    tags: ["Balony stratosferyczne", "Boeing", "PCINN", "Kosmonautyka", "STEM"],
+      "Projekt Podkarpackiego Centrum Innowacji pod patronatem Boeinga — budowa balonu stratosferycznego z sondą mierzącą parametry atmosfery. Od testu kwalifikacyjnego i BootCampu w Bezmiechowej (prototyp balonu solarnego doleciał niemal pod Wilno — najdłuższy lot spośród wszystkich drużyn), przez budowę kapsuły i systemów pomiarowych, rejestrujących i łączności, po misję balonową w grudniu 2026. Projekt zakończył się 10 grudnia prezentacją przed PCI i przedstawicielem Boeinga.",
+    tags: ["Balony stratosferyczne", "Boeing", "PCI", "Kosmonautyka", "STEM"],
     color: "cyan",
     collapsible: false,
   },
